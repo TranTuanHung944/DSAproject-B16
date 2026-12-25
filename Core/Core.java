@@ -176,4 +176,59 @@ public final class Core {
         @Override
         public String name() { return "Fenwick"; }
     }
+    //SEGMENT TREE
+    public static class SegmentTree implements RangeSum {
+        private long[] t = new long[2];
+        private int n = 0;
+        private long ops = 0;
+
+        @Override
+        public void build(long[] values) {
+            checkValues(values);
+            n = values.length;
+            t = new long[Math.max(2, 2 * n)];
+            for (int i = 0; i < n; i++) {
+                t[n + i] = values[i];
+            }
+            for (int i = n - 1; i >= 1; i--) {
+                t[i] = t[2 * i] + t[2 * i + 1];
+            }
+            ops = 0;
+        }
+
+        @Override
+        public void update(int index, long newValue) {
+            checkIndex(index, n);
+            int p = n + index - 1;
+            long delta = newValue - t[p];
+            for (; p >= 1; p >>= 1) {
+                t[p] += delta;
+                ops++;
+            }
+        }
+
+        @Override
+        public long query(int l, int r) {
+            checkRange(l, r, n);
+            long sum = 0;
+            int lo = n + l - 1;
+            int hi = n + r;
+            while (lo < hi) {
+                if ((lo & 1) == 1) { sum += t[lo++]; ops++; }
+                if ((hi & 1) == 1) { sum += t[--hi]; ops++; }
+                lo >>= 1;
+                hi >>= 1;
+            }
+            return sum;
+        }
+
+        @Override
+        public long getOpsCount() { return ops; }
+
+        @Override
+        public void resetOps() { ops = 0; }
+
+        @Override
+        public String name() { return "SegmentTree"; }
+    }
 }
