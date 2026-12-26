@@ -142,7 +142,8 @@ public class BenchmarkRunner {
         List<Candidate> candidates = List.of(
                 new Candidate(Core.NaiveSum::new, 8L * (n + 1)),
                 new Candidate(Core.PrefixSum::new, 2L * 8L * (n + 1)),
-                new Candidate(Core.FenwickTree::new, 2L * 8L * (n + 1))
+                new Candidate(Core.FenwickTree::new, 2L * 8L * (n + 1)),
+                new Candidate(Core.SegmentTree::new, 8L * Math.max(2, 2 * n))
         );
 
         List<BenchmarkResult> results = new ArrayList<>();
