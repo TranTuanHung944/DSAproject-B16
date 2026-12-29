@@ -116,7 +116,7 @@ public class MainFrame extends JFrame {
         JScrollPane leftScroll = new JScrollPane(buildLeftControlPanel());
         leftScroll.setBorder(null);
         leftScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        leftScroll.setPreferredSize(new Dimension(300, 0));
+        leftScroll.setPreferredSize(new Dimension(320, 0));
 
         root.add(leftScroll, BorderLayout.WEST);
         root.add(buildCenterWorkspace(), BorderLayout.CENTER);
@@ -336,7 +336,7 @@ public class MainFrame extends JFrame {
         JScrollPane top10Scroll = new JScrollPane(top10Table);
         top10Scroll.setBorder(BorderFactory.createTitledBorder("Top 10 Highest Sales Days in [L, R] (Segment Tree)"));
 
-        analyticsPanel.add(minMaxGrid, BorderLayout.NORTH);
+        analyticsPanel.add(minMaxGrid, BorderLayout.NORTH); 
         analyticsPanel.add(top10Scroll, BorderLayout.CENTER);
 
         bottomRightTabs = new JTabbedPane();
@@ -751,13 +751,18 @@ public class MainFrame extends JFrame {
         return lbl;
     }
 
-    private JButton styleButton(String text, Color bg, Color fg) {
+   private JButton styleButton(String text, Color bg, Color fg) {
         JButton btn = new JButton(text);
         btn.setBackground(bg);
         btn.setForeground(fg);
+        btn.setOpaque(true);
+        btn.setContentAreaFilled(true);
+        btn.setBorderPainted(false);
         btn.setFocusPainted(false);
         btn.setFont(new Font("SansSerif", Font.BOLD, 12));
-        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+        btn.setPreferredSize(new Dimension(250, 32));
         btn.setAlignmentX(Component.LEFT_ALIGNMENT);
         return btn;
     }
